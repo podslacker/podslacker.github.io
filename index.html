@@ -12,8 +12,8 @@
       --bg:        #0d0f14;
       --surface:   #161921;
       --border:    #252932;
-      --accent:    #6c63ff;
-      --accent2:   #a78bfa;
+      --accent:    #00c8ff;
+      --accent2:   #5ee7ff;
       --text:      #e8eaf0;
       --muted:     #8b92a8;
       --card-bg:   #1a1d27;
@@ -29,7 +29,7 @@
 
     /* ── HERO ──────────────────────────────────────────────────────────────── */
     .hero {
-      background: radial-gradient(ellipse 90% 70% at 50% 0%, #2d235a 0%, transparent 70%);
+      background: radial-gradient(ellipse 90% 70% at 50% 0%, #002244 0%, transparent 70%);
       border-bottom: 1px solid var(--border);
       padding: 72px 24px 80px;
     }
@@ -43,7 +43,6 @@
       align-items: center;
     }
 
-    /* ── Hero left: logo + copy + CTA ─────────────────────────────────────── */
     .hero-left {
       display: flex;
       flex-direction: column;
@@ -64,7 +63,7 @@
       object-fit: contain;
       border-radius: 20px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 24px rgba(108, 99, 255, 0.4));
+      filter: drop-shadow(0 0 24px rgba(0, 200, 255, 0.4));
     }
 
     .hero-brand-name {
@@ -86,14 +85,6 @@
       margin-bottom: 12px;
     }
 
-    .hero-headline em {
-      font-style: normal;
-      background: linear-gradient(135deg, #fff 30%, var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
     .hero-sub {
       font-size: 1rem;
       color: #8b92a8;
@@ -107,7 +98,7 @@
       gap: 6px;
       margin-bottom: 36px;
       padding-left: 14px;
-      border-left: 2px solid rgba(167, 139, 250, 0.35);
+      border-left: 2px solid rgba(94, 231, 255, 0.35);
     }
 
     .taglines span {
@@ -141,7 +132,7 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 4px 20px rgba(108, 99, 255, 0.35);
+      box-shadow: 0 4px 20px rgba(0, 200, 255, 0.35);
     }
     .btn-ghost {
       background: transparent;
@@ -168,7 +159,7 @@
     .sc-widget:hover {
       border-color: var(--accent);
       transform: translateY(-3px);
-      box-shadow: 0 16px 48px rgba(108, 99, 255, 0.2);
+      box-shadow: 0 16px 48px rgba(0, 200, 255, 0.2);
     }
 
     .sc-widget-label {
@@ -186,6 +177,7 @@
       width: 100%;
       aspect-ratio: 16/9;
       overflow: hidden;
+      background: var(--surface);
     }
 
     .sc-thumb {
@@ -210,7 +202,7 @@
       position: absolute;
       bottom: 12px;
       right: 12px;
-      background: rgba(108, 99, 255, 0.85);
+      background: rgba(0, 200, 255, 0.85);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 600;
@@ -244,9 +236,9 @@
       border-radius: 20px;
       font-size: 0.7rem;
       font-family: "SF Mono", Consolas, monospace;
-      background: rgba(108, 99, 255, 0.1);
+      background: rgba(0, 200, 255, 0.1);
       color: var(--accent2);
-      border: 1px solid rgba(108, 99, 255, 0.25);
+      border: 1px solid rgba(0, 200, 255, 0.25);
       white-space: nowrap;
     }
 
@@ -295,7 +287,7 @@
 
     .slackcast-definition {
       background: var(--card-bg);
-      border: 1px solid rgba(108, 99, 255, 0.3);
+      border: 1px solid rgba(0, 200, 255, 0.3);
       border-radius: 12px;
       padding: 24px 28px;
     }
@@ -382,78 +374,119 @@
       font-style: italic;
     }
 
-    /* ── FEATURED SLACKCASTS GRID ─────────────────────────────────────────── */
-    .example-grid {
+    /* ── EXPLORE SLACKCASTS SECTION ───────────────────────────────────────── */
+    .explore-section {
+      max-width: 1080px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-header h2 { margin-bottom: 0; }
+
+    .browse-all-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent2);
+      text-decoration: none;
+      transition: color .15s;
+      white-space: nowrap;
+    }
+    .browse-all-link:hover { color: #fff; }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+    .category-chip:hover { border-color: var(--accent); color: var(--accent2); }
+
+    .chip-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 200, 255, 0.15);
+      color: var(--accent2);
+      border-radius: 10px;
+      padding: 1px 7px;
+    }
+
+    /* ── SLACKCAST THUMBNAIL CARDS ────────────────────────────────────────── */
+    .sc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
-    .example-card {
+    .sc-card {
+      display: block;
+      text-decoration: none;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color .2s;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .sc-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 200, 255, 0.15);
     }
 
-    .example-card:hover { border-color: var(--accent); }
+    .sc-card .sc-thumb-wrap { aspect-ratio: 16/9; }
+    .sc-card:hover .sc-thumb { transform: scale(1.03); }
 
-    .example-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .sc-card-body {
+      padding: 14px 16px 16px;
+    }
+
+    .sc-card-category {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .example-title {
-      font-size: 1.05rem;
+    .sc-card-title {
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.4;
+      margin-bottom: 8px;
     }
 
-    .example-blurb {
-      font-size: 0.95rem;
-      color: #bcc0d0;
-      line-height: 1.75;
-      flex: 1;
-    }
-
-    .example-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
-
-    .example-pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 20px;
-      font-size: 0.68rem;
-      font-family: "SF Mono", Consolas, monospace;
-      background: rgba(108, 99, 255, 0.08);
-      color: var(--accent2);
-      border: 1px solid rgba(108, 99, 255, 0.2);
-      white-space: nowrap;
-    }
-
-    .example-link {
-      display: inline-block;
-      margin-top: 8px;
-      color: var(--accent2);
-      font-size: 0.95rem;
+    .sc-card-view {
+      font-size: 0.78rem;
       font-weight: 600;
-      text-decoration: none;
-      transition: color .15s;
+      color: var(--accent2);
+      opacity: 0.8;
+      display: block;
+      margin-top: 10px;
     }
-
-    .example-link:hover { color: #fff; }
 
     /* ── FOOTER ───────────────────────────────────────────────────────────── */
     footer {
@@ -468,6 +501,10 @@
     footer a:hover { text-decoration: underline; }
 
     /* ── RESPONSIVE ───────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 768px) {
       .hero-inner {
         grid-template-columns: 1fr;
@@ -477,9 +514,13 @@
       .hero-left { align-items: center; text-align: center; }
       .hero-brand { justify-content: center; }
 
-      .taglines { align-items: center; border-left: none; padding-left: 0; border-top: 2px solid rgba(167, 139, 250, 0.35); padding-top: 12px; }
+      .taglines { align-items: center; border-left: none; padding-left: 0; border-top: 2px solid rgba(94, 231, 255, 0.35); padding-top: 12px; }
 
       .slackcast-intro { grid-template-columns: 1fr; }
+
+      .sc-grid { grid-template-columns: 1fr; }
+
+      .section-header { flex-direction: column; }
     }
   </style>
 </head>
@@ -492,7 +533,6 @@
       <!-- Left: logo, headline, taglines, CTA -->
       <div class="hero-left">
 
-        <!-- Brand row: logo + app name side-by-side -->
         <div class="hero-brand">
           <img src="images/PodSlackerLogo.png" alt="PodSlacker" class="hero-logo" />
           <span class="hero-brand-name">PodSlacker.</span>
@@ -521,14 +561,14 @@
       <!-- Right: featured SlackCast widget -->
       <div class="hero-right">
         <a class="sc-widget"
-           href="outputs/rick_astley_never_gonna_give_you_up_official_video_dQw4w9WgXcQ_page.html"
+           href="https://podslacker.com/slackcasts/3%20Minute%20Videos/rick_astley_never_gonna_give_you_up_official_video_dQw4w9WgXcQ_page.html"
            target="_blank" rel="noopener">
 
           <div class="sc-widget-label">✨ Featured SlackCast</div>
 
           <div class="sc-thumb-wrap">
             <img class="sc-thumb"
-                 src="outputs/rick_astley_never_gonna_give_you_up_official_video_dQw4w9WgXcQ_frame_01.jpg"
+                 src="https://podslacker.com/slackcasts/3%20Minute%20Videos/rick_astley_never_gonna_give_you_up_official_video_dQw4w9WgXcQ_frame_03.jpg"
                  alt="Rick Astley — Never Gonna Give You Up key moment" />
             <div class="sc-thumb-overlay"></div>
             <span class="sc-play-badge">▶ Open SlackCast</span>
@@ -539,7 +579,8 @@
             <div class="sc-pills">
               <span class="sc-pill">🎭 JORDAN &amp; MIKE</span>
               <span class="sc-pill">🤖 Llama 3.3</span>
-              <span class="sc-pill">📸 6 frames</span>
+              <span class="sc-pill">📸 9 frames</span>
+              <span class="sc-pill">💬 AI chat</span>
             </div>
             <div class="sc-view-link">View summary, podcast &amp; transcript &rarr;</div>
           </div>
@@ -621,10 +662,18 @@
       </div>
 
       <div class="card">
+        <div class="card-title">An AI chat panel, built in.</div>
+        <p>Every SlackCast page includes an embedded AI chat panel grounded in the video's own
+        transcript and summary. Ask it anything — "what was the main argument?", "did they cover X?" —
+        and get an answer actually tied to what was said. No hallucinations about things outside
+        the video.</p>
+      </div>
+
+      <div class="card">
         <div class="card-title">One shareable page.</div>
-        <p>Everything — summary, audio player, key moment images, and transcript — is packaged into
-        a single self-contained page that opens in any browser. Share it with a colleague, save it
-        for reference, or publish it to GitHub Pages. No account required, no link that expires.</p>
+        <p>Everything — summary, audio player, screenshots, transcript, and chat — lands in a single
+        self-contained page that opens in any browser, even offline. Share it, save it, or publish
+        it to GitHub Pages automatically. No account required, no link that expires.</p>
       </div>
 
     </div>
@@ -660,85 +709,171 @@
     <div class="kicker">Smart slacking isn't laziness. It's just knowing when you're done.</div>
   </section>
 
-  <!-- ── FEATURED SLACKCASTS ────────────────────────────────────────────────── -->
-  <section id="slackcasts">
-    <h2>Featured SlackCasts</h2>
-    <p style="color: var(--muted); margin-bottom: 36px; font-size: 1rem;">
-      Real YouTube videos, turned into SlackCasts. Each page has a summary, generated
-      podcast, key moment screenshots, and a full clickable transcript — ready in minutes,
-      no watching required.
+  <!-- ── EXPLORE SLACKCASTS ─────────────────────────────────────────────────── -->
+  <section id="slackcasts" class="explore-section">
+    <div class="section-header">
+      <h2>Explore SlackCasts</h2>
+      <a href="https://podslacker.com/slackcasts/" class="browse-all-link" target="_blank" rel="noopener">
+        Browse all SlackCasts &rarr;
+      </a>
+    </div>
+    <p style="color: var(--muted); margin-bottom: 24px; font-size: 1rem;">
+      Real YouTube videos, turned into SlackCasts. From hour-long AI keynotes to three-minute
+      vlogs and niche guitar tutorials — anything becomes digestible.
     </p>
-    <div class="example-grid">
 
-      <div class="example-card">
-        <div class="example-label">Music · Classic</div>
-        <div class="example-title">Rick Astley — Never Gonna Give You Up (4K Remaster)</div>
-        <p class="example-blurb">
-          Yes, even Rick Astley deserves a SlackCast. A deep dive into the 1987 synth-pop
-          anthem that became the internet's greatest prank — featuring soaring vocals, impeccable
-          choreography, and a bass line that absolutely slaps. You've been rickrolled. Now get
-          the podcast episode.
-        </p>
-        <div class="example-pills">
-          <span class="example-pill">🎭 JORDAN &amp; MIKE</span>
-          <span class="example-pill">🤖 Llama 3.3</span>
-          <span class="example-pill">📸 6 frames</span>
-        </div>
-        <a class="example-link"
-           href="outputs/rick_astley_never_gonna_give_you_up_official_video_dQw4w9WgXcQ_page.html">
-          View SlackCast &rarr;
-        </a>
-      </div>
+    <div class="category-chips">
+      <a href="https://podslacker.com/slackcasts/#3-minute-videos" class="category-chip" target="_blank" rel="noopener">
+        ⚡ 3 Minute Videos <span class="chip-count">3</span>
+      </a>
+      <a href="https://podslacker.com/slackcasts/#google-cloud-next-2026" class="category-chip" target="_blank" rel="noopener">
+        ☁️ Google Cloud Next 2026 <span class="chip-count">10</span>
+      </a>
+      <a href="https://podslacker.com/slackcasts/#google-io-2026" class="category-chip" target="_blank" rel="noopener">
+        🔧 Google IO 2026 <span class="chip-count">2</span>
+      </a>
+      <a href="https://podslacker.com/slackcasts/#hill-country-guitar-lessons" class="category-chip" target="_blank" rel="noopener">
+        🎸 Hill Country Guitar Lessons <span class="chip-count">3</span>
+      </a>
+    </div>
 
-      <div class="example-card">
-        <div class="example-label">Google I/O · Developer talk</div>
-        <div class="example-title">Personalize the User Experience with Generative UI</div>
-        <p class="example-blurb">
-          What if AI agents could build their own interfaces instead of dumping text at you?
-          This talk introduces Generative UI — a framework where agents dynamically compose
-          buttons, forms, and screens on the fly using the open A-to-I protocol. The result:
-          apps that adapt to the user's context and goals in real time rather than presenting
-          a fixed layout everyone has to navigate the same way.
-        </p>
-        <div class="example-pills">
-          <span class="example-pill">🎤 Solo host</span>
-          <span class="example-pill">🤖 Auto</span>
-          <span class="example-pill">📸 6 frames</span>
-        </div>
-        <a class="example-link"
-           href="outputs/personalize_the_user_experience_with_generative_ui_euBx8IvZTlA_page.html">
-          View SlackCast &rarr;
-        </a>
-      </div>
+    <div class="sc-grid">
 
-      <div class="example-card">
-        <div class="example-label">Google DeepMind · Product overview</div>
-        <div class="example-title">What's New with Gemini from Google DeepMind</div>
-        <p class="example-blurb">
-          A fast-moving product showcase from DeepMind executives covering the full Gemini
-          roadmap: Gemini 3.1's multimodal reasoning, open-source Gemma models, Gemini Live
-          for expressive voice AI, the Lyria music-generation model, a Deep Research Agent,
-          the Genie 3 interactive 3D world model, and Gemini Robotics. A lot of announcements
-          packed into one session — exactly the kind of video that benefits from a SlackCast first.
-        </p>
-        <div class="example-pills">
-          <span class="example-pill">🎤 Solo host</span>
-          <span class="example-pill">🤖 Auto</span>
-          <span class="example-pill">📸 6 frames</span>
+      <a class="sc-card"
+         href="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/google_cloud_next_26_opening_keynote_11PBno-cJ1g_page.html"
+         target="_blank" rel="noopener">
+        <div class="sc-thumb-wrap">
+          <img class="sc-thumb"
+               src="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/google_cloud_next_26_opening_keynote_11PBno-cJ1g_frame_01.jpg"
+               alt="Google Cloud Next '26 Opening Keynote" />
+          <div class="sc-thumb-overlay"></div>
+          <span class="sc-play-badge">▶ Open SlackCast</span>
         </div>
-        <a class="example-link"
-           href="outputs/whats_new_with_gemini_from_google_deepmind_92LvgAcR6fI_page.html">
-          View SlackCast &rarr;
-        </a>
-      </div>
+        <div class="sc-card-body">
+          <div class="sc-card-category">Google Cloud Next 2026 · Keynote</div>
+          <div class="sc-card-title">Google Cloud Next '26 Opening Keynote</div>
+          <div class="sc-pills">
+            <span class="sc-pill">🎤 Solo host</span>
+            <span class="sc-pill">💬 AI chat</span>
+          </div>
+          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
+        </div>
+      </a>
+
+      <a class="sc-card"
+         href="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/the_agentic_roi_framework_for_lean_teams_GcQs3qf-AAE_page.html"
+         target="_blank" rel="noopener">
+        <div class="sc-thumb-wrap">
+          <img class="sc-thumb"
+               src="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/the_agentic_roi_framework_for_lean_teams_GcQs3qf-AAE_frame_01.jpg"
+               alt="The Agentic ROI Framework for Lean Teams" />
+          <div class="sc-thumb-overlay"></div>
+          <span class="sc-play-badge">▶ Open SlackCast</span>
+        </div>
+        <div class="sc-card-body">
+          <div class="sc-card-category">Google Cloud Next 2026 · Business</div>
+          <div class="sc-card-title">The Agentic ROI Framework for Lean Teams</div>
+          <div class="sc-pills">
+            <span class="sc-pill">🎤 Solo host</span>
+            <span class="sc-pill">💬 AI chat</span>
+          </div>
+          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
+        </div>
+      </a>
+
+      <a class="sc-card"
+         href="https://podslacker.com/slackcasts/Google%20IO%202026/developer_keynote_google_io_26_aqmpZocmR8o_page.html"
+         target="_blank" rel="noopener">
+        <div class="sc-thumb-wrap">
+          <img class="sc-thumb"
+               src="https://podslacker.com/slackcasts/Google%20IO%202026/developer_keynote_google_io_26_aqmpZocmR8o_frame_01.jpg"
+               alt="Developer Keynote Google I/O '26" />
+          <div class="sc-thumb-overlay"></div>
+          <span class="sc-play-badge">▶ Open SlackCast</span>
+        </div>
+        <div class="sc-card-body">
+          <div class="sc-card-category">Google IO 2026 · Keynote</div>
+          <div class="sc-card-title">Developer Keynote (Google I/O '26)</div>
+          <div class="sc-pills">
+            <span class="sc-pill">🎤 Solo host</span>
+            <span class="sc-pill">💬 AI chat</span>
+          </div>
+          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
+        </div>
+      </a>
+
+      <a class="sc-card"
+         href="https://podslacker.com/slackcasts/3%20Minute%20Videos/3min_vlog_5_things_you_can_do_to_improve_yourself_CYEPf7Zk2dw_page.html"
+         target="_blank" rel="noopener">
+        <div class="sc-thumb-wrap">
+          <img class="sc-thumb"
+               src="https://podslacker.com/slackcasts/3%20Minute%20Videos/3min_vlog_5_things_you_can_do_to_improve_yourself_CYEPf7Zk2dw_frame_01.jpg"
+               alt="5 Things You Can Do to Improve Yourself" />
+          <div class="sc-thumb-overlay"></div>
+          <span class="sc-play-badge">▶ Open SlackCast</span>
+        </div>
+        <div class="sc-card-body">
+          <div class="sc-card-category">3 Minute Videos · Self-Improvement</div>
+          <div class="sc-card-title">3min Vlog — 5 Things You Can Do to Improve Yourself</div>
+          <div class="sc-pills">
+            <span class="sc-pill">🎭 Dialogue</span>
+            <span class="sc-pill">💬 AI chat</span>
+          </div>
+          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
+        </div>
+      </a>
+
+      <a class="sc-card"
+         href="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/junior_kimbrough_guitar_lesson_meet_me_in_the_city_q7MwP9qbsOo_page.html"
+         target="_blank" rel="noopener">
+        <div class="sc-thumb-wrap">
+          <img class="sc-thumb"
+               src="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/junior_kimbrough_guitar_lesson_meet_me_in_the_city_q7MwP9qbsOo_frame_01.jpg"
+               alt="Junior Kimbrough Guitar Lesson" />
+          <div class="sc-thumb-overlay"></div>
+          <span class="sc-play-badge">▶ Open SlackCast</span>
+        </div>
+        <div class="sc-card-body">
+          <div class="sc-card-category">Hill Country Guitar · Tutorial</div>
+          <div class="sc-card-title">Junior Kimbrough Guitar Lesson — Meet Me in the City</div>
+          <div class="sc-pills">
+            <span class="sc-pill">🎸 Tutorial</span>
+            <span class="sc-pill">💬 AI chat</span>
+          </div>
+          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
+        </div>
+      </a>
+
+      <a class="sc-card"
+         href="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/the_hypnotic_sound_of_hill_country_blues_a_guitar_a0z-2s5BRBs_page.html"
+         target="_blank" rel="noopener">
+        <div class="sc-thumb-wrap">
+          <img class="sc-thumb"
+               src="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/the_hypnotic_sound_of_hill_country_blues_a_guitar_a0z-2s5BRBs_frame_01.jpg"
+               alt="The Hypnotic Sound of Hill Country Blues" />
+          <div class="sc-thumb-overlay"></div>
+          <span class="sc-play-badge">▶ Open SlackCast</span>
+        </div>
+        <div class="sc-card-body">
+          <div class="sc-card-category">Hill Country Guitar · Lesson</div>
+          <div class="sc-card-title">The Hypnotic Sound of Hill Country Blues</div>
+          <div class="sc-pills">
+            <span class="sc-pill">🎸 Lesson</span>
+            <span class="sc-pill">💬 AI chat</span>
+          </div>
+          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
+        </div>
+      </a>
 
     </div>
   </section>
 
   <footer>
     <p>
-      &copy; 2025 PodSlacker &nbsp;&middot;&nbsp;
+      &copy; 2026 PodSlacker &nbsp;&middot;&nbsp;
       <a href="https://podslacker-web.fly.dev">Try it now &rarr;</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://podslacker.com/slackcasts/">Browse all SlackCasts &rarr;</a>
     </p>
   </footer>
 

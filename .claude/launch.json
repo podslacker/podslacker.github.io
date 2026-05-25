@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "podslacker-site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-p", "3456", "-s", "C:/Users/mikel/Documents/GitHub/podslacker.github.io"],
+      "port": 3456
+    }
+  ]
+}
