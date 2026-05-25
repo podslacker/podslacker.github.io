@@ -31,7 +31,7 @@
     .hero {
       background: radial-gradient(ellipse 90% 70% at 50% 0%, #002244 0%, transparent 70%);
       border-bottom: 1px solid var(--border);
-      padding: 72px 24px 80px;
+      padding: 56px 24px 64px;
     }
 
     .hero-inner {
@@ -58,8 +58,8 @@
     }
 
     .hero-logo {
-      width: 96px;
-      height: 96px;
+      width: clamp(96px, 13.3vw, 144px);
+      height: clamp(96px, 13.3vw, 144px);
       object-fit: contain;
       border-radius: 20px;
       flex-shrink: 0;
@@ -67,7 +67,7 @@
     }
 
     .hero-brand-name {
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1;
@@ -78,7 +78,7 @@
     }
 
     .hero-headline {
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(1.4rem, 2.8vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -255,26 +255,19 @@
     section {
       max-width: 860px;
       margin: 0 auto;
-      padding: 80px 24px;
-    }
-
-    section + section {
-      border-top: 1px solid var(--border);
+      padding: 48px 24px;
     }
 
     h2 {
       font-size: 1.75rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 40px;
+      margin-bottom: 12px;
     }
 
     /* ── SLACKCAST INTRO SECTION ──────────────────────────────────────────── */
     .slackcast-intro {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: start;
+      display: block;
     }
 
     .slackcast-intro-text {
@@ -383,7 +376,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
       gap: 12px;
     }
@@ -613,15 +606,6 @@
         </p>
       </div>
 
-      <div class="slackcast-definition">
-        <div class="def-word">SlackCast</div>
-        <div class="def-pos">noun &nbsp;/slæk·kɑːst/</div>
-        <p class="def-text">
-          A rich media digest of a YouTube video produced by <strong>PodSlacker</strong>,
-          comprising a written summary, a generated podcast episode, key-moment screenshots,
-          and a full timestamped transcript — delivered as a single shareable HTML page.
-        </p>
-      </div>
 
     </div>
   </section>
