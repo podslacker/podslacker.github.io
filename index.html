@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PodSlacker — Not every hour-long video deserves an hour.</title>
   <meta name="description" content="PodSlacker turns any YouTube video into a SlackCast — a summary, a listenable podcast, key moment screenshots, and a full transcript. AI does the watching. You do the listening." />
+  <link rel="icon" href="images/slackcast-icon.svg" type="image/svg+xml" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -162,7 +163,24 @@
       box-shadow: 0 16px 48px rgba(88, 166, 255, 0.2);
     }
 
+    /* SlackCast mug icon, sized to the text it sits beside */
+    .sc-icon {
+      width: 1.6em;
+      height: 1.6em;
+      flex-shrink: 0;
+    }
+
+    h2.with-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    h2.with-icon .sc-icon { width: 1.25em; height: 1.25em; }
+
     .sc-widget-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -374,7 +392,7 @@
 
     .section-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
       flex-wrap: wrap;
@@ -481,6 +499,32 @@
       margin-top: 10px;
     }
 
+    .sc-card-summary {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Placeholder cards shown while feed.xml loads. */
+    .sc-skeleton {
+      min-height: 320px;
+      background: linear-gradient(100deg, var(--card-bg) 40%, #222634 50%, var(--card-bg) 60%) 0 0 / 200% 100%;
+      animation: sc-shimmer 1.4s linear infinite;
+    }
+    @keyframes sc-shimmer { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .sc-skeleton { animation: none; } }
+
+    .sc-status {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .sc-status a { color: var(--accent2); }
+
     /* ── LISTEN ON STRIP ─────────────────────────────────────────────────── */
     .listen-on-strip {
       border-bottom: 1px solid var(--border);
@@ -522,6 +566,11 @@
     .spotify-badge {
       background: #1db954;
       color: #000;
+    }
+
+    .rss-badge {
+      background: #f26522;
+      color: #fff;
     }
 
     /* ── FOOTER ───────────────────────────────────────────────────────────── */
@@ -593,29 +642,28 @@
 
       <!-- Right: featured SlackCast widget -->
       <div class="hero-right">
-        <a class="sc-widget"
+        <!-- Filled from the newest item in feed.xml by the script at the end of the page.
+             Until then (or if the feed can't load) it points at the full SlackCasts index. -->
+        <a class="sc-widget" id="featured"
            href="https://podslacker.com/slackcasts/"
            target="_blank" rel="noopener">
 
-          <div class="sc-widget-label">✨ Featured SlackCast</div>
+          <div class="sc-widget-label"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> Latest SlackCast</div>
 
           <div class="sc-thumb-wrap">
-            <img class="sc-thumb"
-                 src="https://podslacker.com/slackcasts/3%20Minute%20Videos/rick_astley_never_gonna_give_you_up_official_video_dQw4w9WgXcQ_frame_03.jpg"
-                 alt="Rick Astley — Never Gonna Give You Up key moment" />
+            <img class="sc-thumb" id="featured-thumb"
+                 src="https://podslacker.com/slackcasts/podcast_artwork.jpg"
+                 alt="" />
             <div class="sc-thumb-overlay"></div>
             <span class="sc-play-badge">▶ Open SlackCast</span>
           </div>
 
           <div class="sc-body">
-            <div class="sc-title">Rick Astley — Never Gonna Give You Up (Official Video)</div>
-            <div class="sc-pills">
-              <span class="sc-pill">🎭 JORDAN &amp; MIKE</span>
-              <span class="sc-pill">🤖 Llama 3.3</span>
-              <span class="sc-pill">📸 9 frames</span>
+            <div class="sc-title" id="featured-title">Browse the latest SlackCasts</div>
+            <div class="sc-pills" id="featured-pills">
               <span class="sc-pill">💬 AI chat</span>
             </div>
-            <div class="sc-view-link">View All SlackCasts &rarr;</div>
+            <div class="sc-view-link">Open SlackCast &rarr;</div>
           </div>
         </a>
       </div>
@@ -635,12 +683,22 @@
         </svg>
         Spotify
       </a>
+      <a href="https://podslacker.com/slackcasts/feed.xml"
+         class="listen-badge rss-badge"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="19" r="2.5"/>
+          <path d="M2.5 9.5v3.2A8.8 8.8 0 0 1 11.3 21.5h3.2A12 12 0 0 0 2.5 9.5z"/>
+          <path d="M2.5 3v3.2A15.3 15.3 0 0 1 17.8 21.5H21A18.5 18.5 0 0 0 2.5 3z"/>
+        </svg>
+        RSS
+      </a>
     </div>
   </div>
 
   <!-- ── WHAT IS A SLACKCAST ────────────────────────────────────────────────── -->
   <section>
-    <h2>What is a SlackCast?</h2>
+    <h2 class="with-icon"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> What is a SlackCast?</h2>
     <div class="slackcast-intro">
 
       <div class="slackcast-intro-text">
@@ -751,7 +809,7 @@
   <!-- ── EXPLORE SLACKCASTS ─────────────────────────────────────────────────── -->
   <section id="slackcasts" class="explore-section">
     <div class="section-header">
-      <h2>Explore SlackCasts</h2>
+      <h2 class="with-icon"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> Latest SlackCasts</h2>
       <a href="https://podslacker.com/slackcasts/" class="browse-all-link" target="_blank" rel="noopener">
         Browse all SlackCasts &rarr;
       </a>
@@ -761,150 +819,25 @@
       vlogs and niche guitar tutorials — anything becomes digestible.
     </p>
 
-    <div class="category-chips">
-      <a href="https://podslacker.com/slackcasts/#3-minute-videos" class="category-chip" target="_blank" rel="noopener">
-        ⚡ 3 Minute Videos <span class="chip-count">3</span>
-      </a>
-      <a href="https://podslacker.com/slackcasts/#google-cloud-next-2026" class="category-chip" target="_blank" rel="noopener">
-        ☁️ Google Cloud Next 2026 <span class="chip-count">10</span>
-      </a>
-      <a href="https://podslacker.com/slackcasts/#google-io-2026" class="category-chip" target="_blank" rel="noopener">
-        🔧 Google IO 2026 <span class="chip-count">2</span>
-      </a>
-      <a href="https://podslacker.com/slackcasts/#hill-country-guitar-lessons" class="category-chip" target="_blank" rel="noopener">
-        🎸 Hill Country Guitar Lessons <span class="chip-count">3</span>
-      </a>
+    <!-- Chips and cards are built from https://podslacker.com/slackcasts/feed.xml
+         by the script at the end of the page. -->
+    <div class="category-chips" id="category-chips"></div>
+
+    <div class="sc-grid" id="latest-grid" aria-live="polite">
+      <div class="sc-card sc-skeleton"></div>
+      <div class="sc-card sc-skeleton"></div>
+      <div class="sc-card sc-skeleton"></div>
     </div>
 
-    <div class="sc-grid">
-
-      <a class="sc-card"
-         href="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/google_cloud_next_26_opening_keynote_11PBno-cJ1g_page.html"
-         target="_blank" rel="noopener">
-        <div class="sc-thumb-wrap">
-          <img class="sc-thumb"
-               src="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/google_cloud_next_26_opening_keynote_11PBno-cJ1g_frame_01.jpg"
-               alt="Google Cloud Next '26 Opening Keynote" />
-          <div class="sc-thumb-overlay"></div>
-          <span class="sc-play-badge">▶ Open SlackCast</span>
-        </div>
-        <div class="sc-card-body">
-          <div class="sc-card-category">Google Cloud Next 2026 · Keynote</div>
-          <div class="sc-card-title">Google Cloud Next '26 Opening Keynote</div>
-          <div class="sc-pills">
-            <span class="sc-pill">🎤 Solo host</span>
-            <span class="sc-pill">💬 AI chat</span>
-          </div>
-          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
-        </div>
-      </a>
-
-      <a class="sc-card"
-         href="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/the_agentic_roi_framework_for_lean_teams_GcQs3qf-AAE_page.html"
-         target="_blank" rel="noopener">
-        <div class="sc-thumb-wrap">
-          <img class="sc-thumb"
-               src="https://podslacker.com/slackcasts/Google%20Cloud%20Next%202026/the_agentic_roi_framework_for_lean_teams_GcQs3qf-AAE_frame_01.jpg"
-               alt="The Agentic ROI Framework for Lean Teams" />
-          <div class="sc-thumb-overlay"></div>
-          <span class="sc-play-badge">▶ Open SlackCast</span>
-        </div>
-        <div class="sc-card-body">
-          <div class="sc-card-category">Google Cloud Next 2026 · Business</div>
-          <div class="sc-card-title">The Agentic ROI Framework for Lean Teams</div>
-          <div class="sc-pills">
-            <span class="sc-pill">🎤 Solo host</span>
-            <span class="sc-pill">💬 AI chat</span>
-          </div>
-          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
-        </div>
-      </a>
-
-      <a class="sc-card"
-         href="https://podslacker.com/slackcasts/Google%20IO%202026/developer_keynote_google_io_26_aqmpZocmR8o_page.html"
-         target="_blank" rel="noopener">
-        <div class="sc-thumb-wrap">
-          <img class="sc-thumb"
-               src="https://podslacker.com/slackcasts/Google%20IO%202026/developer_keynote_google_io_26_aqmpZocmR8o_frame_01.jpg"
-               alt="Developer Keynote Google I/O '26" />
-          <div class="sc-thumb-overlay"></div>
-          <span class="sc-play-badge">▶ Open SlackCast</span>
-        </div>
-        <div class="sc-card-body">
-          <div class="sc-card-category">Google IO 2026 · Keynote</div>
-          <div class="sc-card-title">Developer Keynote (Google I/O '26)</div>
-          <div class="sc-pills">
-            <span class="sc-pill">🎤 Solo host</span>
-            <span class="sc-pill">💬 AI chat</span>
-          </div>
-          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
-        </div>
-      </a>
-
-      <a class="sc-card"
-         href="https://podslacker.com/slackcasts/3%20Minute%20Videos/3min_vlog_5_things_you_can_do_to_improve_yourself_CYEPf7Zk2dw_page.html"
-         target="_blank" rel="noopener">
-        <div class="sc-thumb-wrap">
-          <img class="sc-thumb"
-               src="https://podslacker.com/slackcasts/3%20Minute%20Videos/3min_vlog_5_things_you_can_do_to_improve_yourself_CYEPf7Zk2dw_frame_01.jpg"
-               alt="5 Things You Can Do to Improve Yourself" />
-          <div class="sc-thumb-overlay"></div>
-          <span class="sc-play-badge">▶ Open SlackCast</span>
-        </div>
-        <div class="sc-card-body">
-          <div class="sc-card-category">3 Minute Videos · Self-Improvement</div>
-          <div class="sc-card-title">3min Vlog — 5 Things You Can Do to Improve Yourself</div>
-          <div class="sc-pills">
-            <span class="sc-pill">🎭 Dialogue</span>
-            <span class="sc-pill">💬 AI chat</span>
-          </div>
-          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
-        </div>
-      </a>
-
-      <a class="sc-card"
-         href="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/junior_kimbrough_guitar_lesson_meet_me_in_the_city_q7MwP9qbsOo_page.html"
-         target="_blank" rel="noopener">
-        <div class="sc-thumb-wrap">
-          <img class="sc-thumb"
-               src="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/junior_kimbrough_guitar_lesson_meet_me_in_the_city_q7MwP9qbsOo_frame_01.jpg"
-               alt="Junior Kimbrough Guitar Lesson" />
-          <div class="sc-thumb-overlay"></div>
-          <span class="sc-play-badge">▶ Open SlackCast</span>
-        </div>
-        <div class="sc-card-body">
-          <div class="sc-card-category">Hill Country Guitar · Tutorial</div>
-          <div class="sc-card-title">Junior Kimbrough Guitar Lesson — Meet Me in the City</div>
-          <div class="sc-pills">
-            <span class="sc-pill">🎸 Tutorial</span>
-            <span class="sc-pill">💬 AI chat</span>
-          </div>
-          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
-        </div>
-      </a>
-
-      <a class="sc-card"
-         href="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/the_hypnotic_sound_of_hill_country_blues_a_guitar_a0z-2s5BRBs_page.html"
-         target="_blank" rel="noopener">
-        <div class="sc-thumb-wrap">
-          <img class="sc-thumb"
-               src="https://podslacker.com/slackcasts/Hill%20Country%20Guitar%20Lessons/the_hypnotic_sound_of_hill_country_blues_a_guitar_a0z-2s5BRBs_frame_01.jpg"
-               alt="The Hypnotic Sound of Hill Country Blues" />
-          <div class="sc-thumb-overlay"></div>
-          <span class="sc-play-badge">▶ Open SlackCast</span>
-        </div>
-        <div class="sc-card-body">
-          <div class="sc-card-category">Hill Country Guitar · Lesson</div>
-          <div class="sc-card-title">The Hypnotic Sound of Hill Country Blues</div>
-          <div class="sc-pills">
-            <span class="sc-pill">🎸 Lesson</span>
-            <span class="sc-pill">💬 AI chat</span>
-          </div>
-          <span class="sc-card-view">View summary &amp; podcast &rarr;</span>
-        </div>
-      </a>
-
-    </div>
+    <p class="sc-status" id="latest-status" hidden>
+      Couldn't load the latest SlackCasts right now.
+      <a href="https://podslacker.com/slackcasts/" target="_blank" rel="noopener">Browse them all &rarr;</a>
+    </p>
+    <noscript>
+      <p class="sc-status">
+        <a href="https://podslacker.com/slackcasts/">Browse all SlackCasts &rarr;</a>
+      </p>
+    </noscript>
   </section>
 
   <footer>
@@ -913,6 +846,169 @@
       <a href="https://podslacker.com/slackcasts/">Browse all SlackCasts &rarr;</a>
     </p>
   </footer>
+
+  <script>
+  // Fills the hero, category chips and "Latest SlackCasts" grid from the podcast feed
+  // that podslacker-app publishes to the slackcasts repo. The feed lists episodes newest
+  // first by original publish date, so we take items in feed order and never re-sort by
+  // <pubDate> (that is the republish time, which would bump old episodes to the top).
+  (function () {
+    var FEED_URL = 'https://podslacker.com/slackcasts/feed.xml';
+    var BASE_URL = 'https://podslacker.com/slackcasts/';
+    var LATEST_COUNT = 5;
+    var ITUNES_NS = 'http://www.itunes.com/dtds/podcast-1.0.dtd';
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function itunes(item, name) {
+      var node = item.getElementsByTagNameNS(ITUNES_NS, name)[0];
+      return node ? node.textContent.trim() : '';
+    }
+
+    function childText(item, name) {
+      var node = item.getElementsByTagName(name)[0];
+      return node ? node.textContent.trim() : '';
+    }
+
+    // Page links look like .../slackcasts/<Folder>/<name>_page.html; the folder is the category.
+    function categoryOf(link) {
+      if (link.indexOf(BASE_URL) !== 0) return '';
+      var parts = link.slice(BASE_URL.length).split('/');
+      return parts.length > 1 ? decodeURIComponent(parts[0]) : '';
+    }
+
+    // Same rule as the anchors on the slackcasts index page ("AWS reInvent 2026" -> "aws-reinvent-2026").
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function formatDuration(seconds) {
+      var s = parseInt(seconds, 10);
+      if (!s) return '';
+      var m = Math.round(s / 60);
+      return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min';
+    }
+
+    function parseFeed(xmlText) {
+      var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+      if (doc.getElementsByTagName('parsererror').length) throw new Error('Feed is not valid XML');
+      return Array.prototype.map.call(doc.getElementsByTagName('item'), function (item) {
+        var link = childText(item, 'link');
+        return {
+          title: childText(item, 'title'),
+          link: link,
+          summary: childText(item, 'description'),
+          thumb: link.replace(/_page\.html$/, '_frame_01.jpg'),
+          category: categoryOf(link),
+          episode: itunes(item, 'episode'),
+          duration: formatDuration(itunes(item, 'duration'))
+        };
+      }).filter(function (ep) { return ep.title && ep.link; });
+    }
+
+    function pills(ep) {
+      var list = [];
+      if (ep.episode) list.push('Ep. ' + ep.episode);
+      if (ep.duration) list.push('🎧 ' + ep.duration);
+      list.push('💬 AI chat');
+      var wrap = el('div', 'sc-pills');
+      list.forEach(function (text) { wrap.appendChild(el('span', 'sc-pill', text)); });
+      return wrap;
+    }
+
+    function thumb(ep) {
+      var wrap = el('div', 'sc-thumb-wrap');
+      var img = el('img', 'sc-thumb');
+      img.src = ep.thumb;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.onerror = function () { img.onerror = null; img.src = BASE_URL + 'podcast_artwork.jpg'; };
+      wrap.appendChild(img);
+      wrap.appendChild(el('div', 'sc-thumb-overlay'));
+      wrap.appendChild(el('span', 'sc-play-badge', '▶ Open SlackCast'));
+      return wrap;
+    }
+
+    function renderFeatured(ep) {
+      var card = document.getElementById('featured');
+      card.href = ep.link;
+      var img = document.getElementById('featured-thumb');
+      img.onerror = function () { img.onerror = null; img.src = BASE_URL + 'podcast_artwork.jpg'; };
+      img.src = ep.thumb;
+      img.alt = ep.title;
+      document.getElementById('featured-title').textContent = ep.title;
+      var oldPills = document.getElementById('featured-pills');
+      var newPills = pills(ep);
+      newPills.id = 'featured-pills';
+      if (ep.category) newPills.insertBefore(el('span', 'sc-pill', ep.category), newPills.firstChild);
+      oldPills.parentNode.replaceChild(newPills, oldPills);
+    }
+
+    function renderChips(episodes) {
+      // One chip per category, ordered by its most recent episode.
+      var counts = {}, order = [];
+      episodes.forEach(function (ep) {
+        if (!ep.category) return;
+        if (!counts[ep.category]) { counts[ep.category] = 0; order.push(ep.category); }
+        counts[ep.category]++;
+      });
+      var box = document.getElementById('category-chips');
+      order.forEach(function (name) {
+        var chip = el('a', 'category-chip', name + ' ');
+        chip.href = BASE_URL + '#' + slugify(name);
+        chip.target = '_blank';
+        chip.rel = 'noopener';
+        chip.appendChild(el('span', 'chip-count', String(counts[name])));
+        box.appendChild(chip);
+      });
+    }
+
+    function renderLatest(episodes) {
+      var grid = document.getElementById('latest-grid');
+      grid.textContent = '';
+      episodes.slice(0, LATEST_COUNT).forEach(function (ep) {
+        var card = el('a', 'sc-card');
+        card.href = ep.link;
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.appendChild(thumb(ep));
+        var body = el('div', 'sc-card-body');
+        if (ep.category) body.appendChild(el('div', 'sc-card-category', ep.category));
+        body.appendChild(el('div', 'sc-card-title', ep.title));
+        if (ep.summary) body.appendChild(el('p', 'sc-card-summary', ep.summary));
+        body.appendChild(pills(ep));
+        body.appendChild(el('span', 'sc-card-view', 'View summary & podcast →'));
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    function showError(err) {
+      console.error('PodSlacker: could not load feed', err);
+      document.getElementById('latest-grid').hidden = true;
+      document.getElementById('latest-status').hidden = false;
+    }
+
+    fetch(FEED_URL)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        var episodes = parseFeed(text);
+        if (!episodes.length) throw new Error('Feed has no episodes');
+        renderFeatured(episodes[0]);
+        renderChips(episodes);
+        renderLatest(episodes);
+      })
+      .catch(showError);
+  })();
+  </script>
 
 </body>
 </html>
