@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "podslacker-site",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "-p", "3456", "-s", "C:/Users/mikel/Documents/GitHub/podslacker.github.io"],
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "3456", "--bind", "127.0.0.1"],
       "port": 3456
     }
   ]
