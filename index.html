@@ -4,8 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PodSlacker — Not every hour-long video deserves an hour.</title>
-  <meta name="description" content="SlackCasts turn hour-long keynotes, conference sessions and tutorials into short podcast episodes, each with a summary, key moment screenshots and a full transcript. AI does the watching. You do the listening." />
+  <meta name="description" content="Big tech talks as short podcasts. Keynotes, conference sessions and tutorials, each with a summary, key screenshots and a full transcript. Free to listen." />
+  <link rel="canonical" href="https://podslacker.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0d0f14" />
+
   <link rel="icon" href="images/slackcast-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/PodSlackerLogo.png" />
+  <link rel="alternate" type="application/rss+xml" title="PodSlacker Podcast"
+        href="https://podslacker.com/slackcasts/feed.xml" />
+
+  <!-- Link previews (Facebook, LinkedIn, Slack, Teams, iMessage, Discord, ...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PodSlacker" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://podslacker.com/" />
+  <meta property="og:title" content="PodSlacker — Big talks. Short listens." />
+  <meta property="og:description" content="Tech keynotes, conference sessions and tutorials, turned into short podcast episodes with a summary, key screenshots and a full transcript. Free to listen." />
+  <meta property="og:image" content="https://podslacker.com/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PodSlacker logo with the tagline Big talks. Short listens." />
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PodSlacker — Big talks. Short listens." />
+  <meta name="twitter:description" content="Tech keynotes, conference sessions and tutorials, turned into short podcast episodes with a summary, key screenshots and a full transcript." />
+  <meta name="twitter:image" content="https://podslacker.com/images/og-image.png" />
+  <meta name="twitter:image:alt" content="PodSlacker logo with the tagline Big talks. Short listens." />
+
+  <!-- Structured data for search engines: who publishes the site, and the podcast it hosts -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://podslacker.com/#organization",
+        "name": "PodSlacker",
+        "url": "https://podslacker.com/",
+        "logo": "https://podslacker.com/images/PodSlackerLogo.png",
+        "sameAs": [
+          "https://open.spotify.com/show/033n6Kg6R1cGNGXVdMGRDz",
+          "https://github.com/podslacker"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://podslacker.com/#website",
+        "url": "https://podslacker.com/",
+        "name": "PodSlacker",
+        "description": "Tech keynotes, conference sessions and tutorials, turned into short podcast episodes.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://podslacker.com/#organization" }
+      },
+      {
+        "@type": "PodcastSeries",
+        "@id": "https://podslacker.com/#podcast",
+        "name": "PodSlacker Podcast",
+        "url": "https://podslacker.com/slackcasts/",
+        "description": "AI does the watching. You do the listening. Hour-long tech talks and tutorials, turned into short two-host podcast episodes.",
+        "image": "https://podslacker.com/slackcasts/podcast_artwork.jpg",
+        "inLanguage": "en",
+        "webFeed": "https://podslacker.com/slackcasts/feed.xml",
+        "publisher": { "@id": "https://podslacker.com/#organization" },
+        "sameAs": ["https://open.spotify.com/show/033n6Kg6R1cGNGXVdMGRDz"]
+      }
+    ]
+  }
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
