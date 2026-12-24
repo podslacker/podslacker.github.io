@@ -510,6 +510,57 @@
       overflow: hidden;
     }
 
+    /* Sixth tile: links to the full archive. */
+    .sc-card.sc-more {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 32px 28px;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 0%, #002244 0%, transparent 75%),
+        var(--card-bg);
+      border: 1px dashed rgba(88, 166, 255, 0.45);
+    }
+    .sc-card.sc-more:hover { border-style: solid; }
+
+    .sc-more-icon {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 6px 18px rgba(46, 196, 230, 0.25));
+      transition: transform .3s;
+    }
+    .sc-more:hover .sc-more-icon { transform: rotate(-6deg) scale(1.05); }
+
+    .sc-more-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .sc-more-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 260px;
+    }
+
+    .sc-more-cta {
+      margin-top: 6px;
+      padding: 9px 20px;
+      border-radius: 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #0d0f14;
+      transition: background .15s;
+    }
+    .sc-more:hover .sc-more-cta { background: var(--accent2); }
+
     /* Placeholder cards shown while feed.xml loads. */
     .sc-skeleton {
       min-height: 320px;
@@ -696,6 +747,40 @@
     </div>
   </div>
 
+  <!-- ── EXPLORE SLACKCASTS ─────────────────────────────────────────────────── -->
+  <section id="slackcasts" class="explore-section">
+    <div class="section-header">
+      <h2 class="with-icon"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> Latest SlackCasts</h2>
+      <a href="https://podslacker.com/slackcasts/" class="browse-all-link" target="_blank" rel="noopener">
+        Browse all SlackCasts &rarr;
+      </a>
+    </div>
+    <p style="color: var(--muted); margin-bottom: 24px; font-size: 1rem;">
+      Real YouTube videos, turned into SlackCasts. From hour-long AI keynotes to three-minute
+      vlogs and niche guitar tutorials — anything becomes digestible.
+    </p>
+
+    <!-- Chips and cards are built from https://podslacker.com/slackcasts/feed.xml
+         by the script at the end of the page. -->
+    <div class="category-chips" id="category-chips"></div>
+
+    <div class="sc-grid" id="latest-grid" aria-live="polite">
+      <div class="sc-card sc-skeleton"></div>
+      <div class="sc-card sc-skeleton"></div>
+      <div class="sc-card sc-skeleton"></div>
+    </div>
+
+    <p class="sc-status" id="latest-status" hidden>
+      Couldn't load the latest SlackCasts right now.
+      <a href="https://podslacker.com/slackcasts/" target="_blank" rel="noopener">Browse them all &rarr;</a>
+    </p>
+    <noscript>
+      <p class="sc-status">
+        <a href="https://podslacker.com/slackcasts/">Browse all SlackCasts &rarr;</a>
+      </p>
+    </noscript>
+  </section>
+
   <!-- ── WHAT IS A SLACKCAST ────────────────────────────────────────────────── -->
   <section>
     <h2 class="with-icon"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> What is a SlackCast?</h2>
@@ -804,40 +889,6 @@
       <p>A SlackCast is your preview, your shortcut, and your safety net — all at once.</p>
     </div>
     <div class="kicker">Smart slacking isn't laziness. It's just knowing when you're done.</div>
-  </section>
-
-  <!-- ── EXPLORE SLACKCASTS ─────────────────────────────────────────────────── -->
-  <section id="slackcasts" class="explore-section">
-    <div class="section-header">
-      <h2 class="with-icon"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> Latest SlackCasts</h2>
-      <a href="https://podslacker.com/slackcasts/" class="browse-all-link" target="_blank" rel="noopener">
-        Browse all SlackCasts &rarr;
-      </a>
-    </div>
-    <p style="color: var(--muted); margin-bottom: 24px; font-size: 1rem;">
-      Real YouTube videos, turned into SlackCasts. From hour-long AI keynotes to three-minute
-      vlogs and niche guitar tutorials — anything becomes digestible.
-    </p>
-
-    <!-- Chips and cards are built from https://podslacker.com/slackcasts/feed.xml
-         by the script at the end of the page. -->
-    <div class="category-chips" id="category-chips"></div>
-
-    <div class="sc-grid" id="latest-grid" aria-live="polite">
-      <div class="sc-card sc-skeleton"></div>
-      <div class="sc-card sc-skeleton"></div>
-      <div class="sc-card sc-skeleton"></div>
-    </div>
-
-    <p class="sc-status" id="latest-status" hidden>
-      Couldn't load the latest SlackCasts right now.
-      <a href="https://podslacker.com/slackcasts/" target="_blank" rel="noopener">Browse them all &rarr;</a>
-    </p>
-    <noscript>
-      <p class="sc-status">
-        <a href="https://podslacker.com/slackcasts/">Browse all SlackCasts &rarr;</a>
-      </p>
-    </noscript>
   </section>
 
   <footer>
@@ -986,6 +1037,31 @@
         card.appendChild(body);
         grid.appendChild(card);
       });
+      grid.appendChild(archiveCard(episodes));
+    }
+
+    // Last tile in the grid: an invitation to the full archive, with live counts.
+    function archiveCard(episodes) {
+      var series = {};
+      episodes.forEach(function (ep) { if (ep.category) series[ep.category] = true; });
+      var seriesCount = Object.keys(series).length;
+
+      var card = el('a', 'sc-card sc-more');
+      card.href = BASE_URL;
+      card.target = '_blank';
+      card.rel = 'noopener';
+
+      var icon = el('img', 'sc-more-icon');
+      icon.src = 'images/slackcast-icon.svg';
+      icon.alt = '';
+      card.appendChild(icon);
+
+      card.appendChild(el('div', 'sc-more-title', 'Pour another one?'));
+      card.appendChild(el('p', 'sc-more-text',
+        episodes.length + ' SlackCasts across ' + seriesCount + ' series — keynotes, tutorials ' +
+        'and quick takes, each with a summary, a podcast and a transcript.'));
+      card.appendChild(el('span', 'sc-more-cta', 'Browse all SlackCasts →'));
+      return card;
     }
 
     function showError(err) {
