@@ -146,22 +146,15 @@
       position: relative;
     }
 
-    .sc-widget {
-      display: block;
-      text-decoration: none;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color .2s, transform .2s, box-shadow .2s;
+    /* The hero's latest SlackCast uses the same .sc-card as the grid, a bit raised. */
+    .sc-card.sc-featured {
       box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
     }
-
-    .sc-widget:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
+    .sc-card.sc-featured:hover {
       box-shadow: 0 16px 48px rgba(88, 166, 255, 0.2);
     }
+    .sc-featured .sc-card-body { padding: 18px 20px 20px; }
+    .sc-featured .sc-card-title { font-size: 1.05rem; }
 
     /* SlackCast mug icon, sized to the text it sits beside */
     .sc-icon {
@@ -177,17 +170,16 @@
     }
     h2.with-icon .sc-icon { width: 1.25em; height: 1.25em; }
 
-    .sc-widget-label {
+    .hero-label {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent2);
-      padding: 12px 16px 8px;
-      opacity: 0.8;
+      margin-bottom: 12px;
     }
 
     .sc-thumb-wrap {
@@ -204,10 +196,6 @@
       object-fit: cover;
       display: block;
       transition: transform .3s;
-    }
-
-    .sc-widget:hover .sc-thumb {
-      transform: scale(1.03);
     }
 
     .sc-thumb-overlay {
@@ -230,18 +218,6 @@
       backdrop-filter: blur(4px);
     }
 
-    .sc-body {
-      padding: 14px 16px 16px;
-    }
-
-    .sc-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 10px;
-    }
-
     .sc-pills {
       display: flex;
       flex-wrap: wrap;
@@ -258,15 +234,6 @@
       color: var(--accent2);
       border: 1px solid rgba(88, 166, 255, 0.25);
       white-space: nowrap;
-    }
-
-    .sc-view-link {
-      display: block;
-      margin-top: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent2);
-      opacity: 0.8;
     }
 
     /* ── SECTIONS ─────────────────────────────────────────────────────────── */
@@ -649,6 +616,7 @@
 
       .hero-left { align-items: center; text-align: center; }
       .hero-brand { justify-content: center; }
+      .cta-row { justify-content: center; }
 
       .taglines { align-items: center; border-left: none; padding-left: 0; border-top: 2px solid rgba(121, 191, 255, 0.35); padding-top: 12px; }
 
@@ -674,47 +642,47 @@
           <span class="hero-brand-name">PodSlacker.</span>
         </div>
 
-        <h3 class="hero-headline">
-          Turn any YouTube video<br>into a SlackCast.
-        </h3>
-        <p class="hero-sub">AI-generated summaries, podcasts, screenshots &amp; transcripts — instantly.</p>
+        <h1 class="hero-headline">
+          Big talks.<br>Short listens.
+        </h1>
+        <p class="hero-sub">
+          Hour-long keynotes, conference sessions and tutorials, turned into podcast
+          episodes you can finish on your commute, each with a summary, key
+          screenshots and a full transcript.
+        </p>
 
         <div class="taglines">
           <span>AI does the watching. You do the listening.</span>
-          <span>One URL. One podcast. Zero effort.</span>
-          <span>Your YouTube backlog, podcasted.</span>
-          <span>Slack off smarter — let AI listen for you.</span>
+          <span>Catch up on the conferences you couldn't attend.</span>
+          <span>Skim the summary, or press play for the whole story.</span>
+          <span>Free to listen, right here or on Spotify.</span>
         </div>
 
         <div class="cta-row">
-          <a href="#slackcasts" class="btn btn-primary">See SlackCasts ↓</a>
+          <a href="#slackcasts" class="btn btn-primary">Start listening ↓</a>
+          <a href="https://open.spotify.com/show/033n6Kg6R1cGNGXVdMGRDz"
+             class="btn btn-ghost" target="_blank" rel="noopener">Follow on Spotify</a>
         </div>
       </div>
 
-      <!-- Right: featured SlackCast widget -->
+      <!-- Right: the latest SlackCast, styled like the cards in Latest SlackCasts.
+           The script at the end of the page swaps in the newest episode from feed.xml;
+           until then (or if the feed can't load) this card points at the full index. -->
       <div class="hero-right">
-        <!-- Filled from the newest item in feed.xml by the script at the end of the page.
-             Until then (or if the feed can't load) it points at the full SlackCasts index. -->
-        <a class="sc-widget" id="featured"
+        <div class="hero-label"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> Latest SlackCast</div>
+        <a class="sc-card sc-featured" id="featured"
            href="https://podslacker.com/slackcasts/"
            target="_blank" rel="noopener">
-
-          <div class="sc-widget-label"><img class="sc-icon" src="images/slackcast-icon.svg" alt="" /> Latest SlackCast</div>
-
           <div class="sc-thumb-wrap">
-            <img class="sc-thumb" id="featured-thumb"
-                 src="https://podslacker.com/slackcasts/podcast_artwork.jpg"
-                 alt="" />
+            <img class="sc-thumb" src="https://podslacker.com/slackcasts/podcast_artwork.jpg" alt="" />
             <div class="sc-thumb-overlay"></div>
             <span class="sc-play-badge">▶ Open SlackCast</span>
           </div>
-
-          <div class="sc-body">
-            <div class="sc-title" id="featured-title">Browse the latest SlackCasts</div>
-            <div class="sc-pills" id="featured-pills">
-              <span class="sc-pill">💬 AI chat</span>
-            </div>
-            <div class="sc-view-link">Open SlackCast &rarr;</div>
+          <div class="sc-card-body">
+            <div class="sc-card-category">PodSlacker</div>
+            <div class="sc-card-title">Browse the latest SlackCasts</div>
+            <p class="sc-card-summary">Keynotes, conference sessions and tutorials, turned into short podcast episodes.</p>
+            <span class="sc-card-view">Browse all SlackCasts &rarr;</span>
           </div>
         </a>
       </div>
@@ -972,12 +940,12 @@
       return wrap;
     }
 
-    function thumb(ep) {
+    function thumb(ep, eager) {
       var wrap = el('div', 'sc-thumb-wrap');
       var img = el('img', 'sc-thumb');
       img.src = ep.thumb;
       img.alt = '';
-      img.loading = 'lazy';
+      img.loading = eager ? 'eager' : 'lazy';
       img.onerror = function () { img.onerror = null; img.src = BASE_URL + 'podcast_artwork.jpg'; };
       wrap.appendChild(img);
       wrap.appendChild(el('div', 'sc-thumb-overlay'));
@@ -985,19 +953,29 @@
       return wrap;
     }
 
-    function renderFeatured(ep) {
-      var card = document.getElementById('featured');
+    // One SlackCast card; used for the hero and for the Latest SlackCasts grid.
+    function buildCard(ep, eager) {
+      var card = el('a', 'sc-card');
       card.href = ep.link;
-      var img = document.getElementById('featured-thumb');
-      img.onerror = function () { img.onerror = null; img.src = BASE_URL + 'podcast_artwork.jpg'; };
-      img.src = ep.thumb;
-      img.alt = ep.title;
-      document.getElementById('featured-title').textContent = ep.title;
-      var oldPills = document.getElementById('featured-pills');
-      var newPills = pills(ep);
-      newPills.id = 'featured-pills';
-      if (ep.category) newPills.insertBefore(el('span', 'sc-pill', ep.category), newPills.firstChild);
-      oldPills.parentNode.replaceChild(newPills, oldPills);
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.appendChild(thumb(ep, eager));
+      var body = el('div', 'sc-card-body');
+      if (ep.category) body.appendChild(el('div', 'sc-card-category', ep.category));
+      body.appendChild(el('div', 'sc-card-title', ep.title));
+      if (ep.summary) body.appendChild(el('p', 'sc-card-summary', ep.summary));
+      body.appendChild(pills(ep));
+      body.appendChild(el('span', 'sc-card-view', 'View summary & podcast →'));
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderFeatured(ep) {
+      var card = buildCard(ep, true);
+      card.classList.add('sc-featured');
+      card.id = 'featured';
+      var old = document.getElementById('featured');
+      old.parentNode.replaceChild(card, old);
     }
 
     function renderChips(episodes) {
@@ -1023,19 +1001,7 @@
       var grid = document.getElementById('latest-grid');
       grid.textContent = '';
       episodes.slice(0, LATEST_COUNT).forEach(function (ep) {
-        var card = el('a', 'sc-card');
-        card.href = ep.link;
-        card.target = '_blank';
-        card.rel = 'noopener';
-        card.appendChild(thumb(ep));
-        var body = el('div', 'sc-card-body');
-        if (ep.category) body.appendChild(el('div', 'sc-card-category', ep.category));
-        body.appendChild(el('div', 'sc-card-title', ep.title));
-        if (ep.summary) body.appendChild(el('p', 'sc-card-summary', ep.summary));
-        body.appendChild(pills(ep));
-        body.appendChild(el('span', 'sc-card-view', 'View summary & podcast →'));
-        card.appendChild(body);
-        grid.appendChild(card);
+        grid.appendChild(buildCard(ep));
       });
       grid.appendChild(archiveCard(episodes));
     }
