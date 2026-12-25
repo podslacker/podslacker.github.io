@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://podslacker.com/sitemap.xml
+Sitemap: https://podslacker.com/slackcasts/sitemap.xml
