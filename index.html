@@ -106,7 +106,9 @@
       max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      /* minmax(0, …) lets a column shrink below its content's natural width; with plain
+         1fr the episode image held the hero (and the page) wider than small screens. */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 64px;
       align-items: center;
     }
@@ -656,6 +658,21 @@
     .rss-badge {
       background: #f26522;
       color: #fff;
+      cursor: pointer;
+    }
+
+    .rss-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .rss-field {
+      font: inherit;
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      width: min(100%, 360px);
     }
 
     /* ── FOOTER ───────────────────────────────────────────────────────────── */
@@ -677,7 +694,7 @@
 
     @media (max-width: 768px) {
       .hero-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 48px;
       }
 
@@ -770,15 +787,17 @@
         Spotify
       </a>
       <a href="https://podslacker.com/slackcasts/feed.xml"
-         class="listen-badge rss-badge"
+         class="listen-badge rss-badge" id="rss-copy"
+         title="Copy the podcast feed link"
          target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="5" cy="19" r="2.5"/>
           <path d="M2.5 9.5v3.2A8.8 8.8 0 0 1 11.3 21.5h3.2A12 12 0 0 0 2.5 9.5z"/>
           <path d="M2.5 3v3.2A15.3 15.3 0 0 1 17.8 21.5H21A18.5 18.5 0 0 0 2.5 3z"/>
         </svg>
-        RSS
+        <span id="rss-label">Copy RSS link</span>
       </a>
+      <span class="rss-hint" id="rss-hint" role="status" aria-live="polite"></span>
     </div>
   </div>
 
@@ -934,6 +953,7 @@
     var BASE_URL = 'https://podslacker.com/slackcasts/';
     var LATEST_COUNT = 5;
     var ITUNES_NS = 'http://www.itunes.com/dtds/podcast-1.0.dtd';
+    var MEDIA_NS  = 'http://search.yahoo.com/mrss/';
 
     function el(tag, className, text) {
       var node = document.createElement(tag);
@@ -945,6 +965,14 @@
     function itunes(item, name) {
       var node = item.getElementsByTagNameNS(ITUNES_NS, name)[0];
       return node ? node.textContent.trim() : '';
+    }
+
+    // <media:thumbnail url="…"> is each episode's most detailed key-moment frame, chosen by
+    // podslacker-app; older feeds don't have it, so fall back to the first frame.
+    function thumbnailOf(item, link) {
+      var node = item.getElementsByTagNameNS(MEDIA_NS, 'thumbnail')[0];
+      var url = node ? node.getAttribute('url') : '';
+      return url || link.replace(/_page\.html$/, '_frame_01.jpg');
     }
 
     function childText(item, name) {
@@ -979,8 +1007,10 @@
         return {
           title: childText(item, 'title'),
           link: link,
-          summary: childText(item, 'description'),
-          thumb: link.replace(/_page\.html$/, '_frame_01.jpg'),
+          // The description is the summary, a blank line, then the AI note and links;
+          // cards show only the summary.
+          summary: childText(item, 'description').split(/\n\s*\n/)[0],
+          thumb: thumbnailOf(item, link),
           category: categoryOf(link),
           episode: itunes(item, 'episode'),
           duration: formatDuration(itunes(item, 'duration'))
@@ -1058,7 +1088,8 @@
     function renderLatest(episodes) {
       var grid = document.getElementById('latest-grid');
       grid.textContent = '';
-      episodes.slice(0, LATEST_COUNT).forEach(function (ep) {
+      // The newest episode is already the hero card, so the grid starts with the next one.
+      episodes.slice(1, 1 + LATEST_COUNT).forEach(function (ep) {
         grid.appendChild(buildCard(ep));
       });
       grid.appendChild(archiveCard(episodes));
@@ -1093,6 +1124,34 @@
       document.getElementById('latest-grid').hidden = true;
       document.getElementById('latest-status').hidden = false;
     }
+
+    // "Copy RSS link": most visitors don't know what to do with raw XML, so copy the feed
+    // address for a podcast app instead. If the clipboard is unavailable, open the feed.
+    var rssLink = document.getElementById('rss-copy');
+    rssLink.addEventListener('click', function (event) {
+      if (!navigator.clipboard || !window.isSecureContext) return;   // let the link open
+      event.preventDefault();
+      navigator.clipboard.writeText(FEED_URL).then(function () {
+        var label = document.getElementById('rss-label');
+        var hint  = document.getElementById('rss-hint');
+        label.textContent = 'Copied!';
+        hint.textContent  = 'Paste it into your podcast app to follow the show.';
+        setTimeout(function () { label.textContent = 'Copy RSS link'; hint.textContent = ''; }, 4000);
+      }, function () {
+        // Copying was refused. Opening the feed now would be blocked as a popup, so show
+        // the link, selected, for the visitor to copy.
+        var hint = document.getElementById('rss-hint');
+        hint.textContent = 'Copy this link into your podcast app: ';
+        var field = el('input', 'rss-field');
+        field.type = 'text';
+        field.readOnly = true;
+        field.value = FEED_URL;
+        field.setAttribute('aria-label', 'Podcast feed link');
+        hint.appendChild(field);
+        field.focus();
+        field.select();
+      });
+    });
 
     fetch(FEED_URL)
       .then(function (res) {
